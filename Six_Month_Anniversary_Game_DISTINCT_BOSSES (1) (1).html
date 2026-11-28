@@ -611,20 +611,20 @@
             <h2 class="font-serif-title" style="font-size:26px; color:var(--champagne); margin:0 0 16px 0;">Select a Memory</h2>
             <div style="display:grid; gap:10px; margin-bottom:18px;">
               <button class="chapter-card-btn" onclick="startLevel(0)">
-                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter I &mdash; Goro to Arabsa</div>
+                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter I &mdash; i just love youu</div>
                 <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">Behind Strict Walls &bull; Boss: Keeper of Quiet Hours</div>
               </button>
               <button class="chapter-card-btn" onclick="startLevel(1)">
-                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter II &mdash; The 10 vs. 5 Morning Mix-Up</div>
-                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">An Hour Late &bull; Guardian: The Ten-or-Five Timekeeper</div>
+                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter II &mdash; i freaking love youu even moree</div>
+                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">Busy schedules &bull; Boss: The Ten-or-Five Timekeeper</div>
               </button>
               <button class="chapter-card-btn" onclick="startLevel(2)">
-                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter III &mdash; Roses, Bear &amp; Goodbye Drive</div>
-                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">Arabsa to ASTU &bull; Guardian: The Last-Drive Guardian</div>
+                <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter III &mdash; Roses, Bear and my biggest love for u &amp; Goodbye</div>
+                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">The goodbye drive to ASTU &bull; Boss: The Last-Drive Guardian</div>
               </button>
               <button class="chapter-card-btn" onclick="startLevel(3)">
                 <div style="font-weight:700; font-size:13px; color:var(--champagne);">Chapter IV &mdash; AAU &amp; ASTU Under the Stars</div>
-                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">Through Distance &amp; Exams &bull; Guardian: The Miles-Between Us</div>
+                <div style="font-size:11.5px; color:var(--rose-gold); margin-top:2px;">Through distance &amp; exams &bull; Boss: The Miles-Between Us</div>
               </button>
             </div>
             <button id="btn-close-select" class="romantic-btn-outline">Back</button>
@@ -681,7 +681,7 @@
             <!-- Sealed State -->
             <div id="sealed-envelope-view">
               <p style="font-size:13px; color:var(--rose-gold); line-height:1.6; max-width:380px; margin:0 auto 8px auto;">
-                One little note for us, across every mile.
+                Living under the same stars is a win, even when distance stands between us.
               </p>
               <button id="btn-open-seal" class="wax-seal-btn" aria-label="Open the little letter">A little letter for you</button>
               <div style="font-size:11px; color:var(--champagne); font-weight:600; letter-spacing:0.3px;">
@@ -696,17 +696,17 @@
                   To my favorite person,
                 </p>
                 <p style="margin:0 0 10px 0;">
-                  Six months with you is something I will always be grateful for. We have had missed timings, goodbye drives, busy days, bad internet, and miles between us. But we are still here, choosing each other in all the little ways.
+                  Six months with you is something I will always be grateful for. We have had missed timings, goodbyes, busy days, bad internet, and distance between us. But we are still here, choosing each other in all the little ways.
                 </p>
                 <p style="margin:0 0 10px 0;">
-                  I am so proud of you and everything you are working toward. Keep shining, and never feel like you have to choose between your dreams and being loved.
+                  I am so proud of you and everything you are working toward. Keep shining, and keep focusing on your grades like you are right now. You are doing so well, and I am very happy for you.
                 </p>
                 <p style="margin:0 0 14px 0;">
-                  We may be far apart, but we still live under the same sky. And honestly, living under the same stars is a win, even when distance stands between us. One day at a time, together.
+                  Even though it has been really hard not talking to you throughout the day, getting a “hii,” “hello,” or “heyy” from you at the end of it is such a relief. It gives me goosebumps every time, and that message is always the highlight of my day. Thank you for being the sun in my world. I cannot explain how grateful I am.
                 </p>
                 <div style="border-top:1px solid rgba(136,41,70,0.2); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
                   <div>
-                    <div style="font-size:11px; color:#7c5263;">Always in your corner,</div>
+                    <div style="font-size:11px; color:#7c5263;">Always in your corner, and I will love you forever.</div>
                     <div style="font-weight:700; color:#36202b; font-size:14px;">
                       Yafet
                     </div>
@@ -807,6 +807,13 @@
       } else if (['ArrowRight', 'KeyD'].includes(e.code)) {
         keys.right = false;
       }
+    });
+
+    // Prevent a held movement key from getting stuck if the player switches tabs.
+    window.addEventListener('blur', () => {
+      keys.left = false;
+      keys.right = false;
+      document.querySelectorAll('.ctrl-btn.pressed').forEach((button) => button.classList.remove('pressed'));
     });
 
     function bindHoldButton(id, propName) {
@@ -1241,7 +1248,7 @@
     function copyTextToClipboard(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
-          () => showVoucherFeedback('Copied voucher message! Paste it to Yafet on text, Telegram, or WhatsApp ♥'),
+          () => showVoucherFeedback('Copied voucher message! Paste it into a text, Telegram, or WhatsApp chat with Yafet ♥'),
           () => fallbackCopy(text)
         );
       } else {
@@ -1260,7 +1267,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showVoucherFeedback('Copied voucher message! Paste it to Yafet on text, Telegram, or WhatsApp ♥');
+        showVoucherFeedback('Copied voucher message! Paste it into a text, Telegram, or WhatsApp chat with Yafet ♥');
       } catch (e) {
         showVoucherFeedback('Select & copy the voucher code shown below to send to Yafet ♥');
       }
@@ -1345,7 +1352,7 @@
 
           const copyBtn = document.createElement('button');
           copyBtn.className = 'copy-mini-btn';
-          copyBtn.textContent = 'Copy Voucher to Send Yafet';
+          copyBtn.textContent = 'Copy Voucher to Send to Yafet';
           copyBtn.addEventListener('click', () => {
             copyTextToClipboard(buildVoucherShareText(v, claimedRec));
           });
@@ -1374,7 +1381,7 @@
     }
 
     function openVouchersModal(fromOverlayId) {
-      previousOverlayBeforeVouchers = fromOverlayId || 'title-overlay';
+      previousOverlayBeforeVouchers = fromOverlayId || (levelData ? null : 'title-overlay');
       if (gameActive) {
         gameActive = false;
       }
@@ -1500,6 +1507,7 @@
     }
 
     window.startLevel = function(idx) {
+      if (!Number.isInteger(idx) || idx < 0 || idx >= LEVELS.length) return;
       currentLevelIdx = idx;
       levelData = JSON.parse(JSON.stringify(LEVELS[idx]));
 
