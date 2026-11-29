@@ -529,16 +529,33 @@
     /* Keep the keepsake shop close to its original roomy card layout. */
     .vouchers-modal {
       width: min(560px, calc(100vw - 24px));
-      max-height: calc(100dvh - 24px);
+      max-height: calc(100% - 16px);
+      min-height: 0;
       padding: 26px 22px;
       border-radius: 26px;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       overscroll-behavior: contain;
     }
-    .vouchers-modal #voucher-list { gap: 11px; }
-    .vouchers-modal .voucher-card { padding: 14px 15px; border-radius: 18px; }
+    .vouchers-modal #voucher-list {
+      gap: 11px;
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 2px 3px 8px;
+    }
+    .vouchers-modal .voucher-card { padding: 14px 15px; border-radius: 18px; flex: 0 0 auto; }
+    .vouchers-modal #btn-close-vouchers {
+      flex: 0 0 auto;
+      align-self: center;
+      margin-top: 8px;
+      position: sticky;
+      bottom: 0;
+    }
     @media (max-width: 560px) {
-      .vouchers-modal { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); padding: 20px 16px; border-radius: 20px; }
+      .vouchers-modal { width: calc(100vw - 20px); max-height: calc(100% - 12px); padding: 16px 14px; border-radius: 20px; }
       .vouchers-modal .font-serif-title { font-size: 24px !important; }
       .vouchers-modal .voucher-card > div:first-child { flex-wrap: wrap; }
       .vouchers-modal .voucher-card .font-serif-title { font-size: 18px !important; }
@@ -1136,6 +1153,7 @@
         bannerTitle: 'Chapter I: Behind Strict Walls',
         bannerText: 'From Goro to Arabsa, strict households kept meetings rare—so late-night texts became our sanctuary.',
         platforms: [
+          // Chapter I — a forgiving first route with two broad jumps and easy ledges.
           { x: 0, y: 330, w: 370, h: 90 },
           { x: 220, y: 265, w: 130, h: 16 },
           { x: 475, y: 330, w: 215, h: 90 },
@@ -1165,7 +1183,7 @@
           maxHp: 150,
           timer: 0
         },
-        completeTitle: 'Quiet Nights That Held Us Close',
+        completeTitle: 'i just love youu',
         completeStory: 'Even with a very messed-up sleep schedule, we pushed through, and every late-night check-in is still very special.'
       },
       {
@@ -1179,13 +1197,18 @@
         bannerTitle: 'Chapter II: An Hour Late on Date One',
         bannerText: 'We agreed on 10 or 5 in the morning without specifying—and I was an hour late on our first date. Not a pretty memory, but we pushed past it.',
         platforms: [
-          { x: 0, y: 330, w: 370, h: 90 },
-          { x: 240, y: 260, w: 130, h: 16 },
-          { x: 475, y: 330, w: 215, h: 90 },
-          { x: 550, y: 250, w: 130, h: 16 },
+          // Chapter II — staggered clock-step ledges and narrower landing zones.
+          { x: 0, y: 330, w: 315, h: 90 },
+          { x: 185, y: 270, w: 92, h: 16 },
+          { x: 350, y: 330, w: 170, h: 90 },
+          { x: 305, y: 235, w: 88, h: 16 },
+          { x: 445, y: 275, w: 88, h: 16 },
+          { x: 555, y: 330, w: 145, h: 90 },
+          { x: 590, y: 235, w: 92, h: 16 },
+          { x: 735, y: 278, w: 78, h: 16 },
           { x: 790, y: 330, w: 530, h: 90 },
-          { x: 930, y: 255, w: 120, h: 16 },
-          { x: 1115, y: 255, w: 120, h: 16 }
+          { x: 940, y: 255, w: 105, h: 16 },
+          { x: 1125, y: 245, w: 105, h: 16 }
         ],
         collectibles: [
           { x: 150, y: 295, type: 'orb', collected: false },
@@ -1208,7 +1231,7 @@
           maxHp: 165,
           timer: 0
         },
-        completeTitle: 'Past the Rough First Date',
+        completeTitle: 'i freaking love youu even moree',
         completeStory: 'Even after a very busy schedule, we managed to go out on a date, and my dumb ass was an hour late, ruining it. But we still managed to keep going.'
       },
       {
@@ -1222,13 +1245,20 @@
         bannerTitle: 'Chapter III: Multicolored Roses, Small Bear & ASTU',
         bannerText: 'I came to Arabsa with different-colored roses and a small bear—our last date before you drove off to ASTU in Adama.',
         platforms: [
-          { x: 0, y: 330, w: 370, h: 90 },
-          { x: 210, y: 262, w: 140, h: 16 },
-          { x: 475, y: 330, w: 215, h: 90 },
-          { x: 565, y: 252, w: 140, h: 16 },
+          // Chapter III — longer gaps, rose-stone stepping platforms and a raised route.
+          { x: 0, y: 330, w: 265, h: 90 },
+          { x: 170, y: 265, w: 78, h: 16 },
+          { x: 325, y: 330, w: 145, h: 90 },
+          { x: 285, y: 225, w: 76, h: 16 },
+          { x: 405, y: 265, w: 72, h: 16 },
+          { x: 530, y: 330, w: 135, h: 90 },
+          { x: 505, y: 235, w: 72, h: 16 },
+          { x: 625, y: 270, w: 78, h: 16 },
+          { x: 735, y: 330, w: 65, h: 90 },
           { x: 800, y: 330, w: 540, h: 90 },
-          { x: 945, y: 255, w: 120, h: 16 },
-          { x: 1130, y: 255, w: 120, h: 16 }
+          { x: 940, y: 250, w: 92, h: 16 },
+          { x: 1105, y: 225, w: 88, h: 16 },
+          { x: 1230, y: 270, w: 72, h: 16 }
         ],
         collectibles: [
           { x: 140, y: 295, type: 'rose', color: '#ff6b8b', collected: false },
@@ -1252,7 +1282,7 @@
           maxHp: 180,
           timer: 0
         },
-        completeTitle: 'Roses, Bear & Driving Off to ASTU',
+        completeTitle: 'Roses, Bear and my biggest love for u & Goodbye',
         completeStory: 'Seeing our reactions to the flowers and the bears was special, but looking into your eyes and realizing that I wouldn’t be able to see them for who knows how long—or be there when you laugh and smile—left a hole in my heart. But knowing we’re still together kept me going.'
       },
       {
@@ -1266,13 +1296,21 @@
         bannerTitle: 'Chapter IV: Exams, Distance, Sleep & Wi-Fi',
         bannerText: 'With me at AAU and you at ASTU, our obstacles became exams, distance, sleepiness, and bad internet—held together by quick late-night check-ins.',
         platforms: [
-          { x: 0, y: 330, w: 370, h: 90 },
-          { x: 220, y: 260, w: 135, h: 16 },
-          { x: 475, y: 330, w: 215, h: 90 },
-          { x: 560, y: 250, w: 135, h: 16 },
-          { x: 800, y: 330, w: 540, h: 90 },
-          { x: 945, y: 255, w: 120, h: 16 },
-          { x: 1130, y: 255, w: 120, h: 16 }
+          // Chapter IV — hardest route: narrow zig-zag platforms, high jumps and split landings.
+          { x: 0, y: 330, w: 225, h: 90 },
+          { x: 145, y: 270, w: 66, h: 16 },
+          { x: 285, y: 330, w: 112, h: 90 },
+          { x: 250, y: 220, w: 66, h: 16 },
+          { x: 365, y: 260, w: 62, h: 16 },
+          { x: 475, y: 330, w: 105, h: 90 },
+          { x: 455, y: 205, w: 64, h: 16 },
+          { x: 555, y: 250, w: 62, h: 16 },
+          { x: 665, y: 330, w: 95, h: 90 },
+          { x: 700, y: 235, w: 62, h: 16 },
+          { x: 785, y: 330, w: 555, h: 90 },
+          { x: 915, y: 260, w: 78, h: 16 },
+          { x: 1060, y: 215, w: 72, h: 16 },
+          { x: 1200, y: 260, w: 72, h: 16 }
         ],
         collectibles: [
           { x: 145, y: 295, type: 'orb', collected: false },
@@ -1296,7 +1334,7 @@
           maxHp: 200,
           timer: 0
         },
-        completeTitle: 'Six Months & Still Pushing Through',
+        completeTitle: 'AAU & ASTU Under the Stars',
         completeStory: 'Through exams, sleep, bad internet, and the miles between AAU and ASTU, our quick night check-ins carried us to six months together.'
       }
     ];
@@ -1790,8 +1828,11 @@
       player.vy = 0;
 
       if (bossFightStarted) {
-        player.x = levelData.arenaStartX + 36;
-        player.y = 240;
+        // A boss defeat sends the player back to the chapter entrance, not the arena.
+        // startLevel rebuilds the chapter so collectibles, enemies and boss health reset too.
+        startLevel(currentLevelIdx);
+        showBanner('Back to the Chapter Start ♥', 'The boss got us this time. Let’s run the whole chapter again!', 3200);
+        return;
       } else {
         player.x = levelData.startPos.x;
         player.y = levelData.startPos.y - 16;
