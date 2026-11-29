@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Six Months: The Lord Commander &amp; The Unexpected Princess</title>
   <meta name="description" content="A little retro arcade adventure made with love." />
   <meta property="og:type" content="website" />
@@ -89,9 +89,11 @@
 
     #canvas-container {
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
+      min-height: 0;
       overflow: hidden;
+      contain: layout paint;
     }
 
     canvas {
@@ -125,6 +127,16 @@
     }
 
     #hud, #boss-hud, #story-banner { font-family: 'VT323', monospace; }
+    @media (max-width: 560px) {
+      #hud { padding: max(6px, env(safe-area-inset-top)) 7px 5px; gap: 4px; }
+      .hud-pill { padding: 5px 7px; gap: 5px; font-size: 14px; }
+      .hud-btn { padding: 6px 7px; font-size: 8px; }
+      #hud > div:last-child { gap: 4px !important; flex-wrap: wrap; justify-content: flex-end; }
+      #boss-hud { top: 58px; width: min(94%, 420px); padding: 5px 8px; }
+      #story-banner { top: 70px; width: 94%; padding: 7px 9px; }
+      .modal-box { padding: 18px 14px; max-height: 88dvh; border-radius: 14px; }
+      .overlay-screen { padding: 8px; }
+    }
     .hud-pill { font-size: 17px; }
     .hud-btn, .ctrl-btn { font-family: 'Press Start 2P', monospace; font-size: 9px; }
     #boss-bar-bg { border-radius: 0; background: #25163e; border: 1px solid #ffe17a; }
@@ -252,70 +264,150 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Clean Translucent Touch Controls */
+    /* Phone-first touch controls: movement on the left, action diamond on the right. */
     #touch-controls {
-      height: 98px;
-      min-height: 98px;
+      height: clamp(136px, 22dvh, 174px);
+      min-height: 136px;
+      flex: 0 0 auto;
       background: rgba(14, 12, 32, 0.98);
-      border-top: 1px solid rgba(232, 180, 184, 0.2);
+      border-top: 2px solid rgba(255, 225, 122, 0.38);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 20px;
+      gap: 8px;
+      padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
       z-index: 20;
+      touch-action: none;
     }
 
     .btn-group {
       display: flex;
       gap: 8px;
       align-items: center;
+      flex: 0 0 auto;
     }
 
     .ctrl-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 3px;
-      background: rgba(255, 92, 154, 0.13);
-      border: 1.5px solid rgba(232, 180, 184, 0.4);
+      width: clamp(48px, 14vw, 62px);
+      height: clamp(48px, 14vw, 62px);
+      border-radius: 8px;
+      background: rgba(255, 92, 154, 0.16);
+      border: 2px solid rgba(255, 225, 122, 0.58);
       color: var(--cream);
-      font-size: 20px;
+      font-size: 23px;
+      font-family: 'Press Start 2P', monospace;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
       touch-action: none;
       cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.08s, background 0.08s;
+      padding: 0;
     }
 
     .ctrl-btn:active, .ctrl-btn.pressed {
-      transform: scale(0.92);
-      background: rgba(244, 162, 184, 0.25);
+      transform: translate(2px, 2px) scale(0.96);
+      background: rgba(244, 162, 184, 0.38);
       border-color: var(--champagne);
+      box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .action-pad {
+      display: grid;
+      grid-template-columns: repeat(3, clamp(48px, 14vw, 62px));
+      grid-template-rows: repeat(3, clamp(40px, 11vw, 52px));
+      gap: 3px;
+      align-items: center;
+      justify-items: center;
+      flex: 0 0 auto;
     }
 
     .action-btn {
-      width: 46px;
-      min-width: 46px;
-      height: 54px;
-      border-radius: 22px;
+      width: clamp(46px, 13vw, 58px);
+      min-width: 0;
+      height: clamp(42px, 11vw, 50px);
+      border-radius: 8px;
       flex-direction: column;
       gap: 2px;
-      font-size: 10px;
+      font-size: 8px;
+      line-height: 1;
+      letter-spacing: 0;
       font-weight: 700;
-      letter-spacing: 0.5px;
     }
 
+    .action-btn .action-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    #btn-jump { grid-column: 2; grid-row: 1; }
+    #btn-attack { grid-column: 1; grid-row: 2; }
+    #btn-dash { grid-column: 3; grid-row: 2; }
+    #btn-heavy { grid-column: 2; grid-row: 3; }
+
     .atk-btn {
-      background: linear-gradient(135deg, rgba(244, 162, 184, 0.3) 0%, rgba(180, 83, 114, 0.45) 100%);
+      background: linear-gradient(135deg, rgba(244, 162, 184, 0.38), rgba(180, 83, 114, 0.55));
       border-color: var(--blush);
       color: var(--cream);
     }
 
+    .heavy-btn {
+      background: linear-gradient(135deg, rgba(255, 180, 94, 0.34), rgba(125, 77, 42, 0.58));
+      border-color: var(--rose-gold);
+      color: var(--champagne);
+    }
+
+    .dash-btn {
+      background: linear-gradient(135deg, rgba(158, 158, 255, 0.28), rgba(87, 69, 150, 0.52));
+      border-color: #b7a6ff;
+      color: #eee8ff;
+    }
+
     .jump-btn {
-      background: linear-gradient(135deg, rgba(247, 217, 168, 0.28) 0%, rgba(196, 145, 92, 0.42) 100%);
+      background: linear-gradient(135deg, rgba(247, 217, 168, 0.32), rgba(196, 145, 92, 0.48));
       border-color: var(--champagne);
       color: var(--champagne);
+    }
+
+    @media (max-width: 380px) {
+      #touch-controls { padding-left: 7px; padding-right: 7px; gap: 4px; }
+      .btn-group { gap: 5px; }
+      .action-pad {
+        grid-template-columns: repeat(3, 46px);
+        grid-template-rows: repeat(3, 40px);
+      }
+      .ctrl-btn { width: 46px; height: 46px; }
+      .action-btn { width: 44px; height: 39px; font-size: 7px; }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      #touch-controls { height: 108px; min-height: 108px; padding-top: 4px; padding-bottom: 4px; }
+      .action-pad { grid-template-rows: repeat(3, 31px); }
+      .action-btn { height: 30px; }
+      .ctrl-btn { width: 44px; height: 44px; }
+      .action-btn .action-icon { font-size: 15px; }
+    }
+
+    @media (min-width: 820px) {
+      #touch-controls {
+        height: 84px;
+        min-height: 84px;
+        justify-content: center;
+        gap: 150px;
+        padding: 6px 20px;
+      }
+      .ctrl-btn { width: 54px; height: 54px; }
+      .action-pad {
+        grid-template-columns: repeat(3, 54px);
+        grid-template-rows: repeat(3, 24px);
+        gap: 1px;
+      }
+      .action-btn { width: 48px; height: 24px; flex-direction: row; font-size: 7px; }
+      .action-btn .action-icon { font-size: 13px; }
     }
 
     /* Glassmorphic Overlays */
@@ -739,24 +831,24 @@
         </div>
       </div>
 
-      <!-- Clean Minimalist Touch Controls -->
-      <div id="touch-controls">
-        <div class="btn-group">
-          <button id="btn-left" class="ctrl-btn" aria-label="Move Left">&#8592;</button>
-          <button id="btn-right" class="ctrl-btn" aria-label="Move Right">&#8594;</button>
+      <!-- Phone-first controls: move with the left pair; attack buttons form a diamond. -->
+      <div id="touch-controls" aria-label="Game touch controls">
+        <div class="btn-group movement-pad">
+          <button id="btn-left" class="ctrl-btn" aria-label="Move left" title="Move left">◀</button>
+          <button id="btn-right" class="ctrl-btn" aria-label="Move right" title="Move right">▶</button>
         </div>
-        <div class="btn-group">
-          <button id="btn-attack" class="ctrl-btn action-btn atk-btn" aria-label="Send Heart Wave">
-            <span style="font-size:15px;">♥</span><span>HEART</span>
-          </button>
-          <button id="btn-heavy" class="ctrl-btn action-btn" aria-label="Heavy Blade">
-            <span style="font-size:15px;">⚔</span><span>BLADE</span>
-          </button>
-          <button id="btn-dash" class="ctrl-btn action-btn" aria-label="Dash">
-            <span style="font-size:15px;">➤</span><span>DASH</span>
-          </button>
+        <div class="action-pad" aria-label="Action controls">
           <button id="btn-jump" class="ctrl-btn action-btn jump-btn" aria-label="Jump">
-            <span style="font-size:14px;">&#8593;</span><span>JUMP</span>
+            <span class="action-icon">⬆</span><span>JUMP</span>
+          </button>
+          <button id="btn-attack" class="ctrl-btn action-btn atk-btn" aria-label="Heart wave attack">
+            <span class="action-icon">♥</span><span>HEART</span>
+          </button>
+          <button id="btn-dash" class="ctrl-btn action-btn dash-btn" aria-label="Dash">
+            <span class="action-icon">➤</span><span>DASH</span>
+          </button>
+          <button id="btn-heavy" class="ctrl-btn action-btn heavy-btn" aria-label="Heavy blade attack">
+            <span class="action-icon">⚔</span><span>BLADE</span>
           </button>
         </div>
       </div>
@@ -778,12 +870,15 @@
       const rect = canvasContainer.getBoundingClientRect();
       viewW = Math.max(240, Math.floor(rect.width));
       viewH = Math.max(200, Math.floor(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pixelScale = 0.72; // render on a smaller virtual screen, then scale up like a retro console
-      canvas.width = Math.max(240, Math.floor(viewW * dpr * pixelScale));
-      canvas.height = Math.max(180, Math.floor(viewH * dpr * pixelScale));
+      // Keep the backing canvas deliberately small on phones to avoid memory spikes.
+      const isSmallScreen = window.matchMedia('(max-width: 820px)').matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.35 : 1.6);
+      const pixelScale = isSmallScreen ? 0.62 : 0.72;
+      const renderScale = dpr * pixelScale;
+      canvas.width = Math.max(240, Math.floor(viewW * renderScale));
+      canvas.height = Math.max(180, Math.floor(viewH * renderScale));
       ctx.imageSmoothingEnabled = false;
-      ctx.setTransform(dpr * pixelScale, 0, 0, dpr * pixelScale, 0, 0);
+      ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
       if (typeof updateCamera === 'function') {
         updateCamera();
       }
@@ -833,18 +928,21 @@
       if (!el) return;
       const press = (ev) => {
         ev.preventDefault();
+        if (el.setPointerCapture && ev.pointerId != null) {
+          try { el.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
         keys[propName] = true;
         el.classList.add('pressed');
       };
       const release = (ev) => {
-        ev.preventDefault();
+        if (ev && ev.preventDefault) ev.preventDefault();
         keys[propName] = false;
         el.classList.remove('pressed');
       };
-      el.addEventListener('pointerdown', press);
+      el.addEventListener('pointerdown', press, { passive: false });
       el.addEventListener('pointerup', release);
-      el.addEventListener('pointerleave', release);
       el.addEventListener('pointercancel', release);
+      el.addEventListener('lostpointercapture', release);
     }
 
     bindHoldButton('btn-left', 'left');
@@ -854,26 +952,32 @@
     if (jumpBtn) {
       jumpBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        if (jumpBtn.setPointerCapture && e.pointerId != null) {
+          try { jumpBtn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         jumpBtn.classList.add('pressed');
         triggerJump();
-      });
+      }, { passive: false });
       const unpressJump = () => jumpBtn.classList.remove('pressed');
       jumpBtn.addEventListener('pointerup', unpressJump);
-      jumpBtn.addEventListener('pointerleave', unpressJump);
       jumpBtn.addEventListener('pointercancel', unpressJump);
+      jumpBtn.addEventListener('lostpointercapture', unpressJump);
     }
 
     const atkBtn = document.getElementById('btn-attack');
     if (atkBtn) {
       atkBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        if (atkBtn.setPointerCapture && e.pointerId != null) {
+          try { atkBtn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         atkBtn.classList.add('pressed');
         triggerAttack();
-      });
+      }, { passive: false });
       const unpressAtk = () => atkBtn.classList.remove('pressed');
       atkBtn.addEventListener('pointerup', unpressAtk);
-      atkBtn.addEventListener('pointerleave', unpressAtk);
       atkBtn.addEventListener('pointercancel', unpressAtk);
+      atkBtn.addEventListener('lostpointercapture', unpressAtk);
     }
 
     function bindActionButton(id, action) {
@@ -881,13 +985,16 @@
       if (!el) return;
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        if (el.setPointerCapture && e.pointerId != null) {
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         el.classList.add('pressed');
         action();
-      });
+      }, { passive: false });
       const release = () => el.classList.remove('pressed');
       el.addEventListener('pointerup', release);
-      el.addEventListener('pointerleave', release);
       el.addEventListener('pointercancel', release);
+      el.addEventListener('lostpointercapture', release);
     }
     bindActionButton('btn-heavy', triggerHeavyAttack);
     bindActionButton('btn-dash', triggerDash);
@@ -1195,7 +1302,7 @@
     let tokenWallet = {
       balance: 0,
       totalEarned: 0,
-      claimed: {} // id -> { code, claimedAt, label }
+      claimed: {} // id -> latest { code, claimedAt, uses }
     };
 
     function loadTokenWallet() {
@@ -1322,32 +1429,37 @@
         if (claimedRec) {
           const pill = document.createElement('span');
           pill.className = 'claimed-pill';
-          pill.textContent = '✓ Claimed';
+          pill.textContent = `✓ Redeemed${claimedRec.uses > 1 ? ` ${claimedRec.uses}×` : ''}`;
           topRow.appendChild(pill);
-        } else {
-          const redeemBtn = document.createElement('button');
-          redeemBtn.className = canAfford ? 'romantic-btn' : 'romantic-btn-outline';
-          redeemBtn.style.cssText = 'padding:8px 14px; font-size:11.5px; white-space:nowrap;' + (!canAfford ? ' opacity:0.55;' : '');
-          redeemBtn.textContent = canAfford ? `Redeem (${v.cost} ♡)` : `Need ${v.cost} ♡`;
-          redeemBtn.addEventListener('click', () => {
-            if (tokenWallet.balance < v.cost) {
-              showVoucherFeedback(`You need ${v.cost - tokenWallet.balance} more Love Tokens to redeem "${v.title}".`);
-              return;
-            }
-            tokenWallet.balance -= v.cost;
-            const codeSuffix = String(100 + ((idx * 73 + tokenWallet.totalEarned * 17) % 899));
-            const nowStr = new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-            tokenWallet.claimed[v.id] = {
-              code: `YK6M-${v.id.slice(0, 4).toUpperCase()}-${codeSuffix}`,
-              claimedAt: nowStr
-            };
-            saveTokenWallet();
-            SoundFX.collect();
-            showVoucherFeedback(`Redeemed "${v.title}"! Copy and send it to Yafet whenever you’re ready ♥`);
-            renderVouchersModal();
-          });
-          topRow.appendChild(redeemBtn);
         }
+
+        // Vouchers are repeatable: each redemption costs tokens and creates a fresh code.
+        const redeemBtn = document.createElement('button');
+        redeemBtn.className = canAfford ? 'romantic-btn' : 'romantic-btn-outline';
+        redeemBtn.style.cssText = 'padding:8px 12px; font-size:11px; white-space:nowrap;' + (!canAfford ? ' opacity:0.62;' : '');
+        redeemBtn.textContent = canAfford ? `${claimedRec ? 'Redeem again' : 'Redeem'} (${v.cost} ♡)` : `Need ${v.cost} ♡`;
+        redeemBtn.disabled = !canAfford;
+        redeemBtn.addEventListener('click', () => {
+          if (tokenWallet.balance < v.cost) {
+            showVoucherFeedback(`You need ${v.cost - tokenWallet.balance} more Love Tokens to redeem "${v.title}".`);
+            return;
+          }
+          tokenWallet.balance -= v.cost;
+          const previousClaim = tokenWallet.claimed[v.id];
+          const now = new Date();
+          const nowStr = now.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          const uniquePart = now.getTime().toString(36).slice(-6).toUpperCase();
+          tokenWallet.claimed[v.id] = {
+            code: `YK6M-${v.id.slice(0, 4).toUpperCase()}-${uniquePart}`,
+            claimedAt: nowStr,
+            uses: (previousClaim && Number.isFinite(previousClaim.uses) ? previousClaim.uses : (previousClaim ? 1 : 0)) + 1
+          };
+          saveTokenWallet();
+          SoundFX.collect();
+          showVoucherFeedback(`Redeemed "${v.title}" again! A fresh voucher code is ready to copy ♥`);
+          renderVouchersModal();
+        });
+        topRow.appendChild(redeemBtn);
 
         const descP = document.createElement('p');
         descP.style.cssText = 'margin:8px 0 0 0; font-size:12.5px; color:var(--cream); opacity:0.88; line-height:1.5;';
@@ -1360,7 +1472,11 @@
           codeBox.className = 'voucher-code-box';
 
           const infoSpan = document.createElement('span');
-          infoSpan.innerHTML = `<strong style="color:var(--champagne);">${claimedRec.code}</strong> &bull; Claimed ${claimedRec.claimedAt}`;
+          const codeStrong = document.createElement('strong');
+          codeStrong.style.color = 'var(--champagne)';
+          codeStrong.textContent = claimedRec.code;
+          infoSpan.appendChild(codeStrong);
+          infoSpan.appendChild(document.createTextNode(` • Latest claim: ${claimedRec.claimedAt}`));
 
           const copyBtn = document.createElement('button');
           copyBtn.className = 'copy-mini-btn';
@@ -2625,11 +2741,42 @@
       ctx.restore();
     }
 
-    function gameLoop() {
-      update();
-      render();
-      requestAnimationFrame(gameLoop);
+    let lastFrameTime = 0;
+    let animationFrameId = null;
+    const isPhone = window.matchMedia('(max-width: 820px)').matches;
+    const targetFrameMs = isPhone ? 1000 / 40 : 1000 / 60;
+
+    function gameLoop(timestamp = 0) {
+      if (document.hidden) {
+        animationFrameId = null;
+        return;
+      }
+      if (!lastFrameTime || timestamp - lastFrameTime >= targetFrameMs) {
+        lastFrameTime = timestamp;
+        update();
+        render();
+      }
+      animationFrameId = requestAnimationFrame(gameLoop);
     }
+
+    function startGameLoop() {
+      if (animationFrameId == null && !document.hidden) {
+        lastFrameTime = 0;
+        animationFrameId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        keys.left = false;
+        keys.right = false;
+        document.querySelectorAll('.ctrl-btn.pressed').forEach((button) => button.classList.remove('pressed'));
+        if (animationFrameId != null) cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      } else {
+        startGameLoop();
+      }
+    });
 
     // =========================================================================
     // 7. UI & WAX SEAL INTERACTIONS
@@ -2715,10 +2862,10 @@
       document.getElementById('select-overlay').classList.remove('hidden');
     });
 
-    window.onload = function () {
+    window.addEventListener('load', () => {
       resizeCanvas();
-      gameLoop();
-    };
+      startGameLoop();
+    }, { once: true });
   </script>
 </body>
 </html>
