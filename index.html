@@ -244,8 +244,10 @@
       transition: width 0.15s ease-out;
     }
 
-    /* Story Toast Banner */
-    #story-banner {
+    /* Story text is now shown in the menu popup, never over the playfield. */
+    #story-banner { display: none !important; }
+    /* Legacy banner rules retained for compatibility. */
+    #story-banner-legacy {
       position: absolute;
       top: 52px;
       left: 50%;
@@ -678,9 +680,7 @@
             <span id="hud-tokens" style="font-size:11.5px; font-weight:700; color:var(--champagne);">♡ 0</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <button id="btn-hud-vouchers" class="hud-btn">Vouchers</button>
-            <button id="btn-rotate" class="hud-btn" title="Rotate Screen View">↻ Rotate</button>
-            <button id="btn-levels" class="hud-btn">Chapters</button>
+            <button id="btn-game-menu" class="hud-btn" aria-label="Open game menu">☰ MENU</button>
             <button id="btn-mute" class="hud-btn">♪ On</button>
           </div>
         </div>
@@ -700,6 +700,29 @@
         <div id="story-banner" class="hidden">
           <div id="banner-title" class="font-serif-title" style="font-size:16px; font-weight:700; color:var(--champagne); margin-bottom:2px;"></div>
           <div id="banner-text" style="font-size:12.5px; color:var(--cream); opacity:0.92; line-height:1.45;"></div>
+        </div>
+
+        <!-- ONE COMPACT IN-GAME MENU FOR STORY, CHAPTERS AND VOUCHERS -->
+        <div id="game-menu-overlay" class="overlay-screen hidden">
+          <div class="modal-box" style="max-width:380px;">
+            <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blush); margin-bottom:5px;">Pause menu</div>
+            <h2 class="font-serif-title" style="font-size:26px; color:var(--champagne); margin:0 0 14px;">Our little menu</h2>
+            <div style="display:grid; gap:10px;">
+              <button id="btn-menu-story" class="romantic-btn-outline">Read this chapter ♡</button>
+              <button id="btn-menu-chapters" class="romantic-btn-outline">Choose Chapter</button>
+              <button id="btn-menu-vouchers" class="romantic-btn-outline">Love Tokens & Vouchers</button>
+              <button id="btn-menu-resume" class="romantic-btn">Back to Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="story-popup-overlay" class="overlay-screen hidden">
+          <div class="modal-box" style="max-width:500px;">
+            <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blush); margin-bottom:5px;">A little memory</div>
+            <h2 id="story-popup-title" class="font-serif-title" style="font-size:25px; color:var(--champagne); margin:0 0 12px;"></h2>
+            <p id="story-popup-text" style="font-size:14px; color:var(--cream); line-height:1.7; margin:0 0 18px;"></p>
+            <button id="btn-close-story-popup" class="romantic-btn-outline">Back to Menu</button>
+          </div>
         </div>
 
         <!-- TITLE SCREEN -->
@@ -723,7 +746,6 @@
               <button id="btn-start-game" class="romantic-btn">Begin Our Story ♥</button>
               <button id="btn-open-vouchers" class="romantic-btn-outline">Vouchers ♡</button>
               <button id="btn-open-select" class="romantic-btn-outline">Choose Chapter</button>
-              <button id="btn-title-rotate" class="romantic-btn-outline">↻ Rotate View</button>
             </div>
             <div style="font-size:11px; color:var(--rose-gold); opacity:0.75;">
               Move &amp; Double-Jump: Arrows / WASD &bull; Heart-Wave: Space / Z &bull; Heavy Blade: C / K &bull; Dash: Shift / X
@@ -1606,16 +1628,14 @@
     const GRAVITY = 0.52;
 
     function showBanner(title, text, duration = 4800) {
-      const banner = document.getElementById('story-banner');
+      // Keep chapter text off the playfield; it is available from the single Menu button.
       document.getElementById('banner-title').textContent = title;
       document.getElementById('banner-text').textContent = text;
-      banner.classList.remove('hidden');
-      banner.style.opacity = '1';
-      clearTimeout(bannerTimeout);
-      bannerTimeout = setTimeout(() => {
-        banner.style.opacity = '0';
-        setTimeout(() => banner.classList.add('hidden'), 300);
-      }, duration);
+      document.getElementById('story-banner').classList.add('hidden');
+      const popupTitle = document.getElementById('story-popup-title');
+      const popupText = document.getElementById('story-popup-text');
+      if (popupTitle) popupTitle.textContent = title;
+      if (popupText) popupText.textContent = text;
     }
 
     function spawnParticles(x, y, color, count = 14) {
@@ -1693,6 +1713,8 @@
       cutscene = null;
 
       document.getElementById('title-overlay').classList.add('hidden');
+      document.getElementById('game-menu-overlay').classList.add('hidden');
+      document.getElementById('story-popup-overlay').classList.add('hidden');
       document.getElementById('select-overlay').classList.add('hidden');
       document.getElementById('chapter-overlay').classList.add('hidden');
       document.getElementById('finale-overlay').classList.add('hidden');
@@ -2862,7 +2884,31 @@
       openVouchersModal('title-overlay');
     });
 
-    document.getElementById('btn-hud-vouchers').addEventListener('click', () => {
+    let menuReturnToGame = false;
+    document.getElementById('btn-game-menu').addEventListener('click', () => {
+      gameActive = false;
+      menuReturnToGame = true;
+      document.getElementById('game-menu-overlay').classList.remove('hidden');
+    });
+    document.getElementById('btn-menu-resume').addEventListener('click', () => {
+      document.getElementById('game-menu-overlay').classList.add('hidden');
+      if (levelData) gameActive = true;
+    });
+    document.getElementById('btn-menu-story').addEventListener('click', () => {
+      document.getElementById('game-menu-overlay').classList.add('hidden');
+      document.getElementById('story-popup-overlay').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-story-popup').addEventListener('click', () => {
+      document.getElementById('story-popup-overlay').classList.add('hidden');
+      document.getElementById('game-menu-overlay').classList.remove('hidden');
+    });
+    document.getElementById('btn-menu-chapters').addEventListener('click', () => {
+      document.getElementById('game-menu-overlay').classList.add('hidden');
+      gameActive = false;
+      document.getElementById('select-overlay').classList.remove('hidden');
+    });
+    document.getElementById('btn-menu-vouchers').addEventListener('click', () => {
+      document.getElementById('game-menu-overlay').classList.add('hidden');
       openVouchersModal(null);
     });
 
@@ -2889,16 +2935,13 @@
 
     document.getElementById('btn-close-select').addEventListener('click', () => {
       document.getElementById('select-overlay').classList.add('hidden');
-      document.getElementById('title-overlay').classList.remove('hidden');
+      if (levelData) {
+        document.getElementById('game-menu-overlay').classList.remove('hidden');
+        gameActive = false;
+      } else {
+        document.getElementById('title-overlay').classList.remove('hidden');
+      }
     });
-
-    document.getElementById('btn-levels').addEventListener('click', () => {
-      gameActive = false;
-      document.getElementById('select-overlay').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-rotate').addEventListener('click', toggleRotation);
-    document.getElementById('btn-title-rotate').addEventListener('click', toggleRotation);
 
     document.getElementById('btn-mute').addEventListener('click', (e) => {
       const m = SoundFX.toggleMute();
